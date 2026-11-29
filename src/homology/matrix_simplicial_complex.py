@@ -38,13 +38,16 @@ class MatrixSimplicialComplex:
         if dim not in self._n_delta:
             row_faces = self.n_faces(dim - 1)
             col_faces = self.n_faces(dim)
+            index = {simplex.vertices: i for i, simplex in enumerate(row_faces)}
 
             mat = np.zeros((len(row_faces), len(col_faces)), dtype=np.uint8)
 
             # Rows are (dim - 1)-faces and columns are dim-faces.
-            for i, row_face in enumerate(row_faces):
-                for j, col_face in enumerate(col_faces):
-                    if row_face.is_face(col_face):
+            for j, simplex in enumerate(col_faces):
+                vertices = simplex.vertices
+                for k in range(len(vertices)):
+                    i = index.get(vertices[:k] + vertices[k + 1:])
+                    if i is not None:
                         mat[i, j] = 1
 
             self._n_delta[dim] = mat
