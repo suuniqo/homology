@@ -10,7 +10,7 @@ from homology.persistence import Persistence
 from homology.simplex import Simplex
 from homology.simplicial_complex import SimplicialComplex
 
-def plot_analysis(points):
+def persistence_analysis(points):
     PointCloudFactory.plot(points)
 
     filtration = AlphaFiltration(points).build()
@@ -25,13 +25,13 @@ def main():
     n_points = 250
 
     points = PointCloudFactory.circle(0.1, [], n_points=n_points)
-    plot_analysis(points)
+    persistence_analysis(points)
     
     points = PointCloudFactory.circle(0.1, [(0,0,0.07)], n_points=n_points)
-    plot_analysis(points)
+    persistence_analysis(points)
 
     points = PointCloudFactory.circle(0.1, [(0,-0.05,0.04), (0,0.05,0.04)], n_points=n_points)
-    plot_analysis(points)
+    persistence_analysis(points)
 
 if __name__ == "__main__":
     main()
