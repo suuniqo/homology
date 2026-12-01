@@ -40,7 +40,7 @@ class SimplicialComplex:
 
     @property
     def face_set(self) -> set[Simplex]:
-        """Return the set of all simplices (treat as read-only)."""
+        """Return the set of all simplices."""
         return self._face_set
 
     def n_faces(self, dim: int) -> set[Simplex]:

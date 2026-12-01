@@ -1,6 +1,6 @@
 import math
 from collections import defaultdict
-from itertools import product
+from itertools import combinations
 
 import homology.utils.math as utils
 from homology.filtered_simplicial_complex import FilteredSimplicialComplex
@@ -36,10 +36,10 @@ class VietorisRipsFiltration:
     def build(self) -> FilteredSimplicialComplex:
         """Build the Vietoris-Rips filtration of the point cloud."""
         dist_rev: dict[float, set[Simplex]] = defaultdict(set)
-        for i, j in product(range(self._n), repeat=2):
-            if i < j:
-                d = utils.sq_distance(self._points[i], self._points[j])
-                dist_rev[d].update([Simplex((i, j))])
+
+        for i, j in combinations(range(self._n), 2):
+            d = utils.sq_distance(self._points[i], self._points[j])
+            dist_rev[d].update([Simplex((i, j))])
 
         neig: dict[int, set[int]] = defaultdict(set)
 
